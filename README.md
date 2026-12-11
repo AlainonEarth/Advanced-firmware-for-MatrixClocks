@@ -7,7 +7,9 @@ This is a Release Candidate (RC), so to speak. It stills needs a lot of work. Yo
 following before anything else:
 
 #define WEB_AUTH_ENABLED 1  // Change to 0 if you don't want your clock password protected. Yeah, it's on your local network, but do you trust your local users?
+
 #define WEB_AUTH_USERNAME "admin" // Change it or leave it to whatever you like.
+
 #define WEB_AUTH_PASSWORD "CHANGE_ME_TO_A_UNIQUE_PASSWORD" // There will be no access to your clock if you don't change this!!!
 
 On first boot, your clock will generate and display a password that you enter in Access Point mode. This is what you use when the wifimanager runs so that you can set your credentials for your network. 

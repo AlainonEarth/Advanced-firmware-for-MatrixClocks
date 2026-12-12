@@ -89,9 +89,9 @@ This is where a non-techie would configure the clock, and that’s as far as she
 
 - The AP generated password will be shown here. This password is for the life of the device. Actually, if your password got compromised, you may generate a new one by erasing the txt file that contains it. Look for “FOR DEBUGGING ONLY” code, and it should be there with some comments. Keep in mind this is your AP password, NOT your WiFi password.
 
-- The hostname is MatrixClock-plus the last 6 of your MAC. If you change your hostname, you must use that hostname for accessing your device or the direct IP address and the 8080 port. This is different from your AP broadcasting SSID, which will always be your initial default hostname.
+- The hostname is MatrixClock-plus the last 6 of your MAC. If you change your hostname, you must use that hostname for accessing your device or the direct IP address and the 8080 port. Changing the hostname will not change your AP broadcasting SSID, which will always be your original default hostname.
 
-- Timezones have already been explained above. This firmware covers ALL the timezones of the world (about 39) along with daylight saving time (DST). This is not automatic, and you should know and set your time zone.
+- Timezones have already been explained above. This firmware covers ALL the timezones of the world (about 39) along with daylight saving time (DST). This is not automatic, and you should know and set your timezone.
 
 - NTP server behavior is exactly like my Calibration_Monitor versions (it will always be the last version). So, as to not repeat myself, you should go and consult that code if you want to know details about this.
 

@@ -59,7 +59,25 @@ Once you have characterized your device and identified your pins, modify the fol
 
 - define WEB_AUTH_PASSWORD "CHANGE_ME_TO_A_UNIQUE_PASSWORD". There will be no access to your clock if you don't change this!!!
 
+<img width="435" height="331" alt="Screenshot From 2026-12-12 06-09-54" src="https://github.com/user-attachments/assets/cbc060c0-2e69-43a0-b73b-74a4ee33d62b" />
+
+Device with protected access. I forgot to screenshot the page where it tells you there is no access if you do not change "CHANGE_ME_TO_A_UNIQUE_PASSWORD" attribute. THERE IS NO HTPPS WITH TLS/SSL, and I will probably will not implement it due to the added complications (certs and limited resources of the ESP). The device does have CSRF protection. Per-session specific tokens is being investigated for future implementation.
+
 On first boot, your clock will generate and display a password that you enter in Access Point mode. This device uses the wifimanager library to establish a connection to your WiFi. The password will be visible until you establish a WiFi connection, and in connection retry as well (AP connection retry that is). Once the WiFi connection is established, you can reach the device at http://MatrixClock-ABCDEF.local:8080/ . ABCDEF represents the last six characters of your device MAC address. This is initially your default hostname too, which you can change once you login. However, whether you change your hostname or not, the name for accessing the device remains the same: MatrixClock-plus the last 6 of your MAC address. You can get this information from the wifimanager setup page. In order to use this naming convention, your network must support mDNS/DNS resolving. If your network does not support this feature, go to your main router and look for your clock's assigned IP address there, or do a network scan. Do not forget to specify the 8080 port either way. Configure your timezone and whatever else floats your boat. The timezone is set to -7 UTC by default; yeah, I'm in Arizona. No automatic timezone is available yet, and I don’t know if this will be implemented given how much time/resources this feature takes. The UTC offset (minutes) adds or subtracts up to 45 minutes to the UTC offset (hours). Together, they cover ALL the timezones of the world. This is not an offset to adjust your actual clock’s time per se, so don’t use it for that (for example, don’t use it to correct +15 mins if your clock is running 15 mins slow). Be careful with the advanced features. I recommend that you set your RTC Correction Threshold to 2 secs, or to 0 secs with an ample NTP sync interval; this avoids constant corrections and unstable behavior. Setting the RTC correction threshold to 0 seconds will correct the RTC at every valid NTP sync interval. Keep in mind that if you set the NTP sync interval to a very short time, you will not be able to notice any stability issues, but there will be stability issues underneath it (1-second resolution boundaries and not allowing the device to stabilize itself). A 1-sec threshold suffers from the same issues, you need to relax the NTP sync interval to avoid these problems (it does not necessarily mean the device is off +/- 1 second; it just means it's not stable enough). At 2 seconds, you will have no issues. You can set the tightest NTP sync interval (which is a 1-min sync). How long would it take to drift 2 seconds? Well, that's anybody's guess (temperature, aging register setting, etc). It can take as little as a few days or as long as 1-year. Feel free to experiment with the RTC threshold and the NTP sync interval.
+
+<img width="4032" height="2268" alt="2026-12-12-06-02-31-486" src="https://github.com/user-attachments/assets/61ee5ab4-3cbd-4ed0-93b4-f50c1f5aed87" />
+
+A random generated password for the AP connection.
+
+<img width="478" height="127" alt="Screenshot 2026-12-12 06-15-27" src="https://github.com/user-attachments/assets/3bc31d02-971c-42c3-a2cb-2bc605e2ccc7" />
+
+Clock in AP mode
+
+<img width="511" height="653" alt="Screenshot  2026-12-12 06-16-18" src="https://github.com/user-attachments/assets/dca1538f-ecc0-4ed2-949f-3016f9cdee2d" />
+
+Wifimanager at work.
+
+
 
 I will attempt to cover and summarize what the 8700+ lines of code do (probably 10,000 lines of code when all is said and done!). Hopefully it will not become a novel, but the time I’m done, ha (yeah, my technical writing composition teacher from back in the day would have a wet dream).
 

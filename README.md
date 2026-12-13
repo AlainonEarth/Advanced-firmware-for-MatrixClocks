@@ -147,9 +147,10 @@ This page will show device information only. There is nothing to configure here.
 WORK IN PROGRESS!!! WORK IN PROGRESS!!! WORK IN PROGRESS!!! WORK IN PROGRESS!!!
 
 THERE IS A LOT AND I MEAN A LOT TO TALK ABOUT REGARDING THIS FIRMWARE. 
-I will be adding information in a regular basis.
+I will be adding information on a regular basis.
 
-This is a Release Candidate (RC), so to speak.
+This is a Release Candidate (RC) firmware.
+
 ================================================================================
 
 CREDITS and LICENSES

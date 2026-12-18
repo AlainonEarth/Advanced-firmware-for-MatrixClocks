@@ -91,7 +91,7 @@ The latest firmware uses about 58% of RAM, 95% of IRAM (actually most of it rese
 
 CONFIGURATION PAGE
 
-This is where a non-techie would configure the clock, and that’s as far as he/she should get (the status page is OK too). I don’t recommend non-technical people messing with advanced settings.
+This is where a non-techie would configure the clock, and that’s as far as he/she should get (the status page is OK too). I don’t recommend non-technical people playing with advanced settings. You could make the the device unstable; if you don't know what you are doing i.e. Not the end of the world, just saying though. 
 
 - The AP generated password will be shown here. This password is for the life of the device. Actually, if your password gets compromised, you may generate a new one by erasing the txt file that contains it. Look for “FOR DEBUGGING ONLY” code, and it should be there with some comments. Keep in mind this is your AP password, NOT your WiFi password.
 
@@ -125,7 +125,6 @@ This is self-explanatory. You can enable or disable what you want and select its
 
 YOU MUST APPLY THE SAVE & REBOOT BUTTON SO YOUR SETTINGS APPLY.
 
-NOTE: The status page is safe for any user. I do not recommend regular or less technical folks to go playing with the firmware and advanced status pages.
 
 <img width="701" height="836" alt="Screenshot 2026-12-12 03-58-15" src="https://github.com/user-attachments/assets/6eaa56e5-533c-45a5-b8f1-7f164b2271ef" />
 <img width="699" height="873" alt="Screenshot From 2026-12-12 03-59-43" src="https://github.com/user-attachments/assets/acd67fbe-4850-495b-88ba-fa7381ebd637" />
@@ -142,16 +141,39 @@ This page will show device information only. There is nothing to configure here.
 <img width="700" height="587" alt="Screenshot From 2026-12-12 05-10-28" src="https://github.com/user-attachments/assets/0ec0296d-e89f-4a6a-8b3b-9ad0a95b60f4" />
 
 
-================================================================================
 
-WORK IN PROGRESS!!! WORK IN PROGRESS!!! WORK IN PROGRESS!!! WORK IN PROGRESS!!!
+ADVANCED STATUS
 
-THERE IS A LOT AND I MEAN A LOT TO TALK ABOUT REGARDING THIS FIRMWARE. 
-I will be adding information on a regular basis.
+This page displays advanced information about the status of the NTP, RTC, SQW, Aging Register calculation methods (A and B), and the last six rolling corrections of the RTC.
 
-This is a Release Candidate (RC) firmware.
+The display information pane is self-explanatory. I will probably look into moving this information out here and putting it in the status page (if it is not too much work).
 
-================================================================================
+The NTP contains statistics about the NTP connection, and it also contains the estimated ESP timer drift. This is a measurement needed for calculating method A in this firmware (more about these methods later on).
+
+The RTC information area is where all the fun stuff is. This area will tell you if the RTC is OK and its current OSF flag. The RTC correction threshold behavior has been explained at the beginning of this read me. A setting of 0 or 1 seconds can cause constant stability issues if you have a very tight NTP sync interval. Some devices can take in excess of 1 hour to stabilize themselves.
+
+If you don’t know how far off the clock is, you can use the Manual RTC correction. It may take several seconds (in some cases up to a minute) for the correction to apply. This does sync and correct the time using NTP. BTW, the note should say, It does not change anything else besides the RTC.
+
+The Manual RTC aging register changes the AR in your device. You can change it within the parameters of the RTC, which in this case are -127 to 127 (DS3231M). This software provides two methods that suggest an aging register. NO automatic/self-correcting setting of the aging register is performed by this firmware. The information about these methods is in my other repository called MatrixClock-RTC-calibration. If you need to know how these methods calculate the estimated AR, please consult that repository. This firmware does not implement the GPS PPS calibration monitor.
+
+A cumulative oscillator drift will be presented with estimated values for the day, month, and year. The RTC DISCIPLINE information is NOT being used right now. There was an idea to have a self-correcting device using this learned information, and as of right now, I have not decided what I'm going to do with this.
+
+Lastly, the firmware will report the last six RTC corrections (this includes any manual corrections you have done using the FORCE RTC manual button). It will also provide the offset being corrected (seconds only; unfortunately, this is the nature of the beast). There are no milliseconds, and yes, milliseconds can be fabricated via the SQW feature, but I feel that would be introducing a fabricated uncertainty. At any rate, this is a very useful feature because you will know how long it really took for the RTC to drift X amount of seconds and from what time to what time. This information resides in RAM only; it does not get permanently saved. The web pages are refreshed every five seconds.
+
+<img width="672" height="781" alt="Screenshot From 2026-12-13 03-23-04" src="https://github.com/user-attachments/assets/bc54549f-8c9f-4a7b-86ad-493afce02b3b" />
+
+<img width="678" height="875" alt="Screenshot From 2026-12-13 03-24-13" src="https://github.com/user-attachments/assets/2b6be511-dfcf-4aa9-a4af-e5bcc838a547" />
+
+FIRMWARE/FILESYSTEM upgrade page
+
+There isn't much to say about this page, other than to be careful about what it does. If you have a botched update, you will need the serial console along with your IDE to recover from it (especially if the filesystem becomes corrupted). Therefore, be careful with this page if you are unsure about what you are doing. 
+
+<img width="693" height="552" alt="Screenshot From 2026-12-17 21-00-55" src="https://github.com/user-attachments/assets/3a800a6c-bdb2-4d9c-ba56-913e21c61d68" />
+
+
+
+NOTE: NO TILT ORIENTATION IMPLEMENTED RIGHT NOW. Some of the code is already written and commented out at the end of the file; however, i ran into display re-draws due to all the notifications present in the firmware already (UPGRD, DIM, DARK, EXIT, etc). I will work on it ...eventually :)
+
 
 CREDITS and LICENSES
 

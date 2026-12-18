@@ -186,6 +186,20 @@ There isn't much to say about this page, other than to be careful about what it 
 NOTE: NO TILT ORIENTATION IMPLEMENTED RIGHT NOW. Some of the code is already written and commented out at the end of the file; however, i ran into display re-draws due to all the notifications present in the firmware already (UPGRD, DIM, DARK, EXIT, etc). I will work on it ...eventually :)
 
 
+FOR FUTURE DEVELOPMENT
+
+- Auto night mode safeguard
+- Automatic Olson/POSIX timezone
+- Session specific token protection
+- Password hardening
+- CSV logging to another network device
+- Device orientation fix (tilt feature)
+- Improve firmware upload behavior
+- Maybe HTTPS, but that's a big maybe.
+  
+This is not in any specific order.
+
+
 CREDITS and LICENSES
 
 The sketches have been extensively put through an AI engine for code debugging and optimization, and a LOT of code is AI generated. Firmware is distributed under GNU GPL v3, without warranty. Libraries retain their original licenses. Installing firmware is at your own risk!

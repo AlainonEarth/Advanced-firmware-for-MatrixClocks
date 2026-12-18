@@ -146,11 +146,11 @@ ADVANCED STATUS
 
 This page displays advanced information about the status of the NTP, RTC, SQW, Aging Register calculation methods (A and B), and the last six rolling corrections of the RTC.
 
-The display information pane is self-explanatory. I will probably look into moving this information out here and putting it in the status page (if it is not too much work).
+The display information pane is self-explanatory. I will probably look into moving this information out of here and putting it in the status page (if it is not too much work).
 
 The NTP contains statistics about the NTP connection, and it also contains the estimated ESP timer drift. This is a measurement needed for calculating method A in this firmware (more about these methods later on).
 
-The RTC information area is where all the fun stuff is. This area will tell you if the RTC is OK and its current OSF flag. The RTC correction threshold behavior has been explained at the beginning of this read me. A setting of 0 or 1 seconds can cause constant stability issues if you have a very tight NTP sync interval. Some devices can take in excess of 1 hour to stabilize themselves.
+The RTC information area is where all the fun stuff is. This area will tell you if the RTC is OK and its current OSF flag. The RTC correction threshold behavior has been explained at the beginning of this readme. A setting of 0 or 1 seconds can cause constant stability issues if you have a very tight NTP sync interval. Some devices can take in excess of 1 hour to stabilize themselves.
 
 If you don’t know how far off the clock is, you can use the Manual RTC correction. It may take several seconds (in some cases up to a minute) for the correction to apply. This does sync and correct the time using NTP. BTW, the note should say, It does not change anything else besides the RTC.
 

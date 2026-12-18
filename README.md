@@ -8,7 +8,9 @@ Built around the ESP8266 microcontroller and DS3231M real-time clock, the firmwa
 
 Going beyond conventional clock firmware, the project explores practical timing measurement, statistical analysis, and RTC calibration techniques, bringing sophisticated instrumentation concepts to relatively inexpensive consumer hardware.
 
-It is an ambitious example of advanced hobbyist engineering incorporating professional embedded-systems design principles.
+It is an ambitious example of advanced hobbyist engineering incorporating professional embedded-systems design principles. 
+
+In other words, big-boy stuff on hobbyist hardware.
 
 <img width="4032" height="2268" alt="2026-06-19-06-13-02-565" src="https://github.com/user-attachments/assets/b45ae726-299a-4506-9e2a-917dbfbb03f2" />
 
